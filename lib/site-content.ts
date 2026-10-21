@@ -68,7 +68,7 @@ export const profile = {
   firstName: "Julio",
   lastName: "Jimenez",
   fullName: "Julio Jimenez",
-  title: "UI / Product Designer",
+  title: "Senior Product Designer | UI/UX · Design Systems · AI-Assisted Prototyping",
   headline:
     "7+ years designing web and mobile products for fintech, SaaS, and AI — from research and flows to production UI.",
   pitch:
