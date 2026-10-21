@@ -236,7 +236,7 @@ export const experience: Experience[] = [
     company: "IN MOTION STUDIO DESIGN INC.",
     role: "Graphic Designer",
     location: "Miami, FL",
-    startDate: "Dec 2018",
+    startDate: "Dec 2017",
     endDate: "Feb 2019",
     highlights: [
       "Produced print and graphic design work, including layouts and production-ready files for print.",
