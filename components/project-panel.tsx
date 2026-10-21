@@ -1,5 +1,8 @@
 "use client";
 
+import { useState } from "react";
+import { createPortal } from "react-dom";
+
 import type { Project } from "@/lib/site-content";
 import { ProjectLogo } from "@/components/project-media";
 import { caseStudies } from "@/lib/case-studies";
@@ -49,20 +52,52 @@ function HighlightCard({
 }
 
 function ProjectGallery({ images }: { images: NonNullable<Project["gallery"]> }) {
+  const [zoomed, setZoomed] = useState<{ src: string; caption: string } | null>(null);
+
   return (
-    <div className="mt-4 space-y-6">
+    <div className="mt-4 space-y-8">
       {images.map((image) => (
-        <figure key={image.src} className="overflow-hidden rounded-xl border border-border/80">
-          <img
-            src={image.src}
-            alt={image.caption}
-            className="w-full bg-[#F7F6F2] object-contain"
-          />
-          <figcaption className="border-t border-border/80 px-4 py-3 text-sm leading-relaxed text-muted">
+        <figure key={image.src} className="overflow-hidden rounded-xl border border-neutral-200 bg-white">
+          <button
+            type="button"
+            onClick={() => setZoomed(image)}
+            aria-label={`Zoom: ${image.caption}`}
+            className="block w-full cursor-zoom-in bg-white p-2 sm:p-3"
+          >
+            <img
+              src={image.src}
+              alt={image.caption}
+              loading="lazy"
+              decoding="async"
+              className="mx-auto h-auto w-full max-w-full object-contain [image-rendering:auto]"
+            />
+          </button>
+          <figcaption className="border-t border-neutral-200 bg-white px-4 py-3 text-sm leading-relaxed text-neutral-700">
             {image.caption}
           </figcaption>
         </figure>
       ))}
+      {zoomed
+        ? createPortal(
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={zoomed.caption}
+          className="fixed inset-0 z-[60] flex cursor-zoom-out flex-col items-center justify-center bg-neutral-100 p-4 sm:p-8"
+          onClick={() => setZoomed(null)}
+        >
+          <img
+            src={zoomed.src}
+            alt={zoomed.caption}
+            className="max-h-[88vh] max-w-[96vw] rounded-lg object-contain shadow-xl"
+          />
+          <p className="mt-3 max-w-3xl text-center text-sm text-neutral-700">
+            {zoomed.caption} · click anywhere to close
+          </p>
+        </div>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }
@@ -171,11 +206,11 @@ export function ProjectPanel({
   const caseStudy = caseStudies[project.slug];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4 pt-[6vh] sm:p-6 sm:pt-[8vh]">
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4 sm:p-6 sm:pt-[5vh]">
       <button
         type="button"
         aria-label="Close project details"
-        className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+        className="fixed inset-0 bg-neutral-900/40"
         onClick={onClose}
       />
 
@@ -183,7 +218,7 @@ export function ProjectPanel({
         role="dialog"
         aria-modal="true"
         aria-label={`${project.title} project details`}
-        className="modal-in relative w-full max-w-xl rounded-2xl bg-[#1c1c1c] shadow-2xl"
+        className="modal-in relative w-full max-w-[min(1100px,92vw)] max-h-[90vh] overflow-y-auto rounded-2xl bg-[#1c1c1c] shadow-2xl"
       >
         <button
           type="button"
