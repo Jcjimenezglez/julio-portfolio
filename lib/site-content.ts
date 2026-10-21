@@ -68,13 +68,13 @@ export const profile = {
   firstName: "Julio",
   lastName: "Jimenez",
   fullName: "Julio Jimenez",
-  title: "Product Designer · UX/UI",
+  title: "UI / Product Designer",
   headline:
     "7+ years designing web and mobile products for fintech, SaaS, and AI — from research and flows to production UI.",
   pitch:
     "I led WOXO, an AI video product, as Product Owner with a 15-person team — cutting annual loss from $404K to $34K and growing revenue from $76K to a $265K peak.",
   location: "Miami, FL",
-  workPreference: "Open to on-site, hybrid, or remote",
+  workPreference: "Miami, FL — open to on-site, hybrid or remote; willing to relocate",
   email: "jcjimenezglez@gmail.com",
   phone: "+1 (786) 973-1476",
   workAuthorization: "US Permanent Resident (Green Card)",
@@ -179,7 +179,7 @@ export const atsKeywords = [
   "Product Designer",
   "UX Designer",
   "UI Designer",
-  "Design Engineer",
+  "UI / Product Designer",
   "Generative AI",
   "AI-Native Product Design",
   "SaaS",
@@ -561,7 +561,7 @@ export const personalWork: Project[] = [
     year: "Mar 2026 – Present",
     sortYear: 2026,
     workType: "personal",
-    role: "Founder — Design Engineer",
+    role: "Founder — UI / Product Designer",
     client: "Personal Project",
     location: "Miami, FL",
     url: "https://shoturo.com/",
@@ -676,7 +676,7 @@ export const personalWork: Project[] = [
     year: "Oct 2025 – Present",
     sortYear: 2025,
     workType: "personal",
-    role: "Founder — Design Engineer",
+    role: "Founder — UI / Product Designer",
     client: "Personal Project",
     location: "Miami, FL",
     url: "https://www.superfocus.live/",
@@ -820,10 +820,10 @@ export const socialLinks: SocialLink[] = [
 ];
 
 export const seo = {
-  title: "Julio Jimenez — Product Designer · UX/UI",
+  title: "Julio Jimenez — UI / Product Designer · Miami, FL",
   description:
-    "Product Designer (UX/UI) in Miami. 7+ years at Front10 designing fintech, SaaS, and AI products; Product Owner of WOXO. Case studies: WOXO, Billshark, A11ySolutions, Shoturo, Superfocus.",
-  ogTitle: "Julio Jimenez — Product Designer · UX/UI",
+    "UI / Product Designer in Miami, FL. 7+ years at Front10 designing fintech, SaaS, and AI products; Product Owner of WOXO. Case studies: WOXO, Billshark, A11ySolutions, Shoturo, Superfocus.",
+  ogTitle: "Julio Jimenez — UI / Product Designer · Miami, FL",
   ogDescription:
     "Product Designer with 7+ years at Front10. Work experience: WOXO, Front10, Billshark. Projects: Shoturo, A11ySolutions, Superfocus.",
 };
