@@ -125,6 +125,9 @@ export const skillGroups = {
   tools: [
     "Figma",
     "Cursor",
+    "Claude Code",
+    "Codex",
+    "Grok Bot",
     "Vercel",
     "GitHub",
     "Stripe",
@@ -227,6 +230,16 @@ export const experience: Experience[] = [
     highlights: [
       "Redesigned the marketing website around a clear service architecture (audits, VPATs, design review, remediation, training) and a free-scan conversion CTA.",
       "Designed A11yAgent, an embeddable accessibility widget that gives end users on-page controls.",
+    ],
+  },
+  {
+    company: "IN MOTION STUDIO DESIGN INC.",
+    role: "Graphic Designer",
+    location: "Miami, FL",
+    startDate: "Dec 2018",
+    endDate: "Feb 2019",
+    highlights: [
+      "Produced print and graphic design work, including layouts and production-ready files for print.",
     ],
   },
 ];

@@ -31,7 +31,7 @@ const SUMMARY =
 const SKILLS: [string, string[]][] = [
   ["UX", ["User Research (customer interviews)", "User Flows", "Wireframing", "Prototyping", "Information Architecture", "Usability Testing", "A/B Testing", "Accessibility (WCAG)"]],
   ["UI and Visual", ["UI Design", "Design Systems", "Interaction Design", "Visual Design", "Brand Identity", "Iconography", "Responsive Web and Mobile", "Generative AI UX"]],
-  ["Tools", ["Figma", "Cursor", "GitHub", "Vercel", "Stripe"]],
+  ["Tools", ["Figma", "Cursor", "Claude Code", "Codex", "Grok Bot", "GitHub", "Vercel", "Stripe"]],
   ["Front-end", skillGroups.engineering],
   ["Ways of working", ["Cross-functional Collaboration", "Agile / Scrum", "Product Ownership", "Design-to-Code"]],
 ];
