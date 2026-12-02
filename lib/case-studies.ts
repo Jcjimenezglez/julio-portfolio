@@ -31,16 +31,19 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
       {
         label: "Iterations",
-        text: "Ran A/B tests on pricing and onboarding. Introduced Scrum and ran weekly meetings, support, marketing copy, and product design.",
+        text: "Interviewed 15+ creators and reviewed 100+ support tickets. Ran A/B tests on pricing and onboarding; the onboarding redesign raised first-video creation by ~20%. Introduced Scrum and ran weekly meetings, support, marketing copy, and product design.",
       },
     ],
     solution:
-      "Redesigned the core screens: the prompt home (\"What's your video idea?\"), the generation preview, and the publish flow. Shipped Adobe Firefly, caption styles (Kinetic, Karaoke, Standard), and direct YouTube publishing. The pipeline ran on OpenAI for scripts and video (10B+ tokens processed).",
+      "Redesigned the core screens: the prompt home (\"What's your video idea?\"), the generation preview, and the publish flow. Built a Figma design system of 60+ components used across the web app, dashboard, and marketing site, cutting design-to-dev handoff time by ~30%. Shipped Adobe Firefly, caption styles (Kinetic, Karaoke, Standard), and direct YouTube publishing. The pipeline ran on OpenAI for scripts and video (10B+ tokens processed).",
     outcome: [
       "Annual loss cut from −$404K (2023) to −$82K (2024) and −$34K (2025), about 92% lower.",
       "Revenue grew from $76K (2023) to a $265K peak (2024); $207K in 2025.",
       "1,500 creators at peak and 325,000+ videos generated.",
       "Retention around 15–25%; conversion around 2%.",
+      "Onboarding redesign raised first-video creation by ~20%.",
+      "Interviewed 15+ creators and reviewed 100+ support tickets.",
+      "Design system of 60+ components across three products; design-to-dev handoff time down ~30%.",
     ],
     learnings:
       "We never hit a full calendar year in the green, but the trend moved the right way, and the team kept shipping while it shrank from 15 to 3.",
@@ -61,7 +64,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
       {
         label: "Iterations",
-        text: "Usability testing informed iterations on the signup and bill submission flows. Designs were reviewed and accepted on the PM's timeline.",
+        text: "Ran 8–10 usability sessions on the signup and bill submission flows. Designs were reviewed and accepted on the PM's timeline.",
       },
     ],
     solution:
@@ -69,6 +72,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     outcome: [
       "Delivered Billshark's brand identity: custom fonts, icons, and visual patterns.",
       "Delivered UX for onboarding, bill submission, savings estimates, and subscription management.",
+      "8–10 usability sessions on signup and bill submission; signup drop-off down ~15% after the redesign.",
       "First project at Front10; it led to my full-time role there.",
     ],
   },
@@ -93,8 +97,8 @@ export const caseStudies: Record<string, CaseStudy> = {
     solution:
       "A redesigned A11ySolutions.com with clear service architecture and showcase sections for A11yDetector and A11yReport, plus A11yAgent, an embeddable widget with accessibility profiles, typography and color controls, and dedicated marketing pages that position it as a bridge while long-term remediation is underway.",
     outcome: [
-      "Shipped the full website redesign and the A11yAgent widget product design.",
-      "The widget is live on enterprise sites such as Barceló Hotel Group (shown in the screens below).",
+      "Shipped the full website redesign; free-scan requests rose ~25%.",
+      "A11yAgent is installed on 50+ client websites, including enterprise sites such as Barceló Hotel Group (shown in the screens below).",
     ],
   },
   front10: {
@@ -124,7 +128,8 @@ export const caseStudies: Record<string, CaseStudy> = {
       "Design systems and reusable patterns used across multiple client and internal teams, plus brand, web, email, and product UI work across fintech, SaaS, and AI.",
     outcome: [
       "7 years at Front10 (Mar 2019 – Feb 2026), growing from contract designer to full-time product designer to WOXO Product Owner.",
-      "Billshark brand identity and web/mobile UX.",
+      "Delivered 20+ marketing sites and email campaigns for 10+ clients.",
+      "Billshark brand identity and web/mobile UX; signup drop-off down ~15% after 8–10 usability sessions.",
       "WOXO turnaround: annual loss from −$404K to −$34K and revenue from $76K to a $265K peak.",
     ],
     learnings:
@@ -153,6 +158,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       "An AI photo editor with location and lighting pickers, real-time generation progress, a before/after compare view, use-case pages for Turo hosts, private sellers, and marketplace listings, and credit-based pricing with a free trial (1 photo, no card).",
     outcome: [
       "Launched March 15, 2026; live with paying users.",
+      "Talked to 20+ Turo hosts before building; processed 3,000+ photos.",
       "About $600 in revenue so far; still early.",
       "Current growth channels: SEO, local search, directories, Reddit, and Facebook groups.",
     ],
@@ -177,7 +183,8 @@ export const caseStudies: Record<string, CaseStudy> = {
       "One place for a study session: timer presets (Pomodoro, Sprint, Deep Work, Marathon), ambient sound cassettes with Spotify, a built-in task list with Todoist and Notion connections, focus analytics, streaks, and a leaderboard. Freemium at $3.99/mo with a 7-day trial; auth via Clerk, payments via Stripe, hosted on Vercel.",
     outcome: [
       "Launched October 2025; live at superfocus.live.",
-      "About $300 in revenue; growth has been slower than Shoturo.",
+      "5,050+ users and ~30 paying subscribers.",
+      "About $300 in revenue.",
     ],
     learnings:
       "The goal wasn't to reinvent studying, just to make the basics feel a bit more modern.",

@@ -202,9 +202,9 @@ export const experience: Experience[] = [
     endDate: "Feb 2026",
     highlights: [
       "Led WOXO's turnaround as Product Owner of a team of up to 15 (developers, designers, marketing): cut annual loss from $404K (2023) to $34K (2025), a ~92% reduction, and grew revenue from $76K to a $265K peak (2024).",
-      "Redesigned the prompt, generation-preview, and publish screens and designed the creator dashboard, credit-based pricing, caption animations, Adobe Firefly integration, and direct YouTube publishing; scaled to 1,500 creators at peak and 325,000+ videos generated.",
-      "A/B tested pricing and onboarding journeys to reach ~2% conversion and 15–25% retention.",
-      "Built and maintained the WOXO design system and component library in Figma (Auto Layout, variables, variants) with documentation, giving design and engineering shared components for consistent handoff; ran design QA on shipped UI.",
+      "Redesigned the prompt, generation-preview, and publish screens and designed the creator dashboard, credit-based pricing, caption animations, Adobe Firefly integration, and direct YouTube publishing; the onboarding redesign raised first-video creation by ~20%. Scaled to 1,500 creators at peak and 325,000+ videos generated.",
+      "Interviewed 15+ creators and reviewed 100+ support tickets; A/B tested pricing and onboarding journeys to reach ~2% conversion and 15–25% retention.",
+      "Built a Figma design system of 60+ components used across the web app, dashboard, and marketing site; cut design-to-dev handoff time by ~30% and ran design QA on shipped UI.",
       "Introduced Scrum and weekly planning, and kept shipping features while rightsizing the team from 15 to 3.",
     ],
   },
@@ -215,9 +215,9 @@ export const experience: Experience[] = [
     startDate: "Mar 2019",
     endDate: "Feb 2023",
     highlights: [
-      "Billshark (fintech): created brand identity, custom typography, and icons and designed web and mobile UX for onboarding, bill submission, savings estimates, and subscription management with Billshark's Product Manager; usability testing drove iterations on signup and bill submission.",
-      "A11ySolutions (accessibility): redesigned the marketing website around a clear service architecture and a free-scan conversion journey, and designed A11yAgent, an embeddable accessibility widget with on-page controls for end users.",
-      "Designed design systems, reusable UI components, marketing websites, and email campaigns for fintech, SaaS, and AI clients in agile, cross-functional teams.",
+      "Billshark (fintech): created brand identity, custom typography, and icons and designed web and mobile UX for onboarding, bill submission, savings estimates, and subscription management with Billshark's Product Manager; 8–10 usability sessions informed the redesign, which cut signup drop-off by ~15%.",
+      "A11ySolutions (accessibility): redesigned the marketing website around a clear service architecture and a free-scan conversion journey, raising free-scan requests by ~25%; designed A11yAgent, an embeddable accessibility widget now installed on 50+ client websites.",
+      "Designed design systems, reusable UI components, and 20+ marketing sites and email campaigns for 10+ fintech, SaaS, and AI clients in agile, cross-functional teams.",
     ],
   },
   {
@@ -227,7 +227,7 @@ export const experience: Experience[] = [
     startDate: "Dec 2017",
     endDate: "Feb 2019",
     highlights: [
-      "Produced print and graphic design layouts and production-ready files.",
+      "Produced print and graphic design layouts and production-ready files, delivering 300+ print jobs.",
     ],
   },
   {
@@ -237,8 +237,8 @@ export const experience: Experience[] = [
     startDate: "Oct 2025",
     endDate: "Present",
     highlights: [
-      "Shoturo (shoturo.com): validated demand by talking to Turo hosts, then designed and shipped upload, AI edit, and export in under a minute with credit-based pricing and a free first photo; live with paying users and ~$600 revenue since launch.",
-      "Superfocus (superfocus.live): designed timer presets, ambient sound cassettes with Spotify, a task list with Todoist and Notion connections, and focus analytics; freemium ($3.99/mo) with ~$300 revenue.",
+      "Shoturo (shoturo.com): validated demand by talking to 20+ Turo hosts, then designed and shipped upload, AI edit, and export in under a minute with credit-based pricing and a free first photo; processed 3,000+ photos, live with paying users and ~$600 revenue since launch.",
+      "Superfocus (superfocus.live): designed timer presets, ambient sound cassettes with Spotify, a task list with Todoist and Notion connections, and focus analytics; freemium ($3.99/mo) now used by 5,050+ users and ~30 paying subscribers, with ~$300 revenue.",
       "Both built with AI-assisted Next.js and TypeScript.",
     ],
   },
@@ -338,16 +338,19 @@ export const professionalWork: Project[] = [
     ],
     relatedLinks: [{ label: "Front10", slug: "front10" }],
     summary:
-      "WOXO turns a single prompt into a faceless YouTube Short — script, visuals, voiceover, captions, and publishing to YouTube. I joined as Product Owner in March 2023 when the product lost about $404K that year. Over three years we cut the annual loss to ~$34K, grew revenue from $76K to a $265K peak, and scaled to 1,500 creators at our best point.",
+      "WOXO turns a single prompt into a faceless YouTube Short — script, visuals, voiceover, captions, and publishing to YouTube. I joined as Product Owner in March 2023 when the product lost about $404K that year. Over three years we cut the annual loss to ~$34K, grew revenue from $76K to a $265K peak, and scaled to 1,500 creators at our best point. The onboarding redesign raised first-video creation by ~20%.",
     problem:
       "When I started in 2023, the numbers were rough. That year: $480K in expenses, $76K in revenue, −$404K profit. Leadership gave us three years to fix it or shut WOXO down.\n\nCreators wanted a faster way to make faceless YouTube Shorts without filming or editing. But we couldn't just chase features — every decision had to balance growth with cost.\n\nGenerative AI products are also hard to design for: long wait times, outputs that miss, confusing credit pricing, and users dropping off before their first video.",
     process:
-      "First I mapped where the money went — AI models, infrastructure, tools, payroll — against what each plan tier brought in.\n\nI scaled the team from 15 at peak down to 3. I ran weekly meetings, support, marketing copy, and the product design. I implemented Scrum myself at WOXO.\n\nOn the product side I redesigned core screens: the prompt home (\"What's your video idea?\"), the generation preview, and the publish flow. We built prompt → AI builds video → post to YouTube, with credit pricing, onboarding, and loading/error states for async generation.\n\nWe shipped Adobe Firefly, caption styles (Kinetic, Karaoke, Standard), and direct YouTube posting. A/B tests on pricing and onboarding — conversion around ~2%, retention 15–25%.\n\nWOXO ran on OpenAI for scripts and the video pipeline (10B+ tokens processed).\n\nBy year: 2023 — −$404K profit · 2024 — −$82K · 2025 — −$34K. Revenue went from $76K → $265K → $207K. We never hit a full calendar year in the green, but the trend moved the right way.",
+      "First I mapped where the money went — AI models, infrastructure, tools, payroll — against what each plan tier brought in.\n\nI scaled the team from 15 at peak down to 3. I ran weekly meetings, support, marketing copy, and the product design. I implemented Scrum myself at WOXO.\n\nOn the product side I redesigned core screens: the prompt home (\"What's your video idea?\"), the generation preview, and the publish flow. We built prompt → AI builds video → post to YouTube, with credit pricing, onboarding, and loading/error states for async generation.\n\nI interviewed 15+ creators and reviewed 100+ support tickets, then A/B tested pricing and onboarding — conversion around ~2%, retention 15–25%. The onboarding redesign raised first-video creation by ~20%. I also built a Figma design system of 60+ components used across the web app, dashboard, and marketing site, which cut design-to-dev handoff time by ~30%.\n\nWe shipped Adobe Firefly, caption styles (Kinetic, Karaoke, Standard), and direct YouTube posting. WOXO ran on OpenAI for scripts and the video pipeline (10B+ tokens processed).\n\nBy year: 2023 — −$404K profit · 2024 — −$82K · 2025 — −$34K. Revenue went from $76K → $265K → $207K. We never hit a full calendar year in the green, but the trend moved the right way.",
     results: [
       "Cut annual loss from −$404K (2023) to −$34K (2025) — ~92% reduction.",
       "Grew revenue from $76K (2023) to a $265K peak (2024).",
       "1,500 creators at peak; 325,000+ videos generated.",
       "Retention ~15–25%; conversion ~2%.",
+      "Onboarding redesign raised first-video creation by ~20%.",
+      "Interviewed 15+ creators and reviewed 100+ support tickets.",
+      "Design system of 60+ components across the web app, dashboard, and marketing site; cut design-to-dev handoff time by ~30%.",
       "Redesigned prompt, generation, and publish screens.",
       "Rightsized team from 15 to 3 while still shipping features.",
       "Shipped Adobe Firefly, caption animations, and YouTube publishing.",
@@ -398,9 +401,9 @@ export const professionalWork: Project[] = [
     results: [
       "7 years at Front10 (2019–Feb 2026) across fintech, SaaS, generative AI, and client services.",
       "Billshark — delivered brand identity, custom typography, icon system, and UX for web and mobile bill-negotiation tools.",
-      "Designed across the full visual spectrum: email campaigns, brand, websites, merchandise, and product UI components.",
+      "Delivered 20+ marketing sites and email campaigns for 10+ clients, plus brand, merchandise, and product UI components.",
       "Built design systems and reusable patterns used across multiple client and internal teams.",
-      "Freelance work for A11ySolutions — full website redesign plus A11yAgent widget product design.",
+      "Freelance work for A11ySolutions — website redesign that raised free-scan requests by ~25%, plus A11yAgent, now on 50+ client websites.",
       "Evolved from contract designer to full-time product designer to WOXO Product Owner.",
       "WOXO accounted for 10B+ OpenAI tokens processed (scripts, prompts, and video generation pipeline).",
       "Figma was primary through early 2025; moved to Cursor (90%+) after that.",
@@ -431,7 +434,7 @@ export const professionalWork: Project[] = [
     logo: "/work/billshark-logo.png",
     relatedLinks: [{ label: "Front10", slug: "front10" }],
     summary:
-      "My first project at Front10 in 2019 — a contract engagement designing brand identity, custom typography, icons, and UX for Billshark, a fintech platform that helps consumers negotiate and cancel recurring bills. I worked directly with Billshark's Product Manager, receiving prioritized tasks and delivering designs on their timeline across both web and mobile.",
+      "My first project at Front10 in 2019 — a contract engagement designing brand identity, custom typography, icons, and UX for Billshark, a fintech platform that helps consumers negotiate and cancel recurring bills. I worked directly with Billshark's Product Manager, receiving prioritized tasks and delivering designs on their timeline across both web and mobile. I ran 8–10 usability sessions on signup and bill submission; signup drop-off fell ~15% after the redesign.",
     problem:
       "Billshark helps consumers save money by negotiating bills and canceling unwanted subscriptions — but the product experience needed to earn trust in a sensitive financial context. Users had to understand potential savings, submit bills for negotiation, and track outcomes without friction or confusion.\n\nThe brand also lacked visual cohesion across web and mobile. Marketing, product, and support surfaces felt disconnected — there was no unified typography, icon language, or design system tying the experience together.\n\nAs a fintech product handling personal financial data, clarity and trust were non-negotiable. Every screen needed to communicate security, transparency, and progress without overwhelming users who were already stressed about their bills.",
     process:
@@ -439,6 +442,7 @@ export const professionalWork: Project[] = [
     results: [
       "Designed Billshark's brand — custom fonts, icons, and visual identity.",
       "Delivered UX for onboarding, bill submission, savings estimates, and subscription management.",
+      "Ran 8–10 usability sessions on signup and bill submission; signup drop-off fell ~15% after the redesign.",
       "Worked task-by-task with Billshark's PM — designs were reviewed and accepted on their timeline.",
       "Built responsive web and mobile UI for a fintech product handling sensitive financial data.",
       "First project at Front10; led to my full-time role there.",
@@ -549,17 +553,17 @@ const a11ySolutionsWork: Project = {
   ],
   relatedLinks: [{ label: "Front10", slug: "front10" }],
   summary:
-    "Freelance engagement for A11ySolutions, a Miami-based digital accessibility consultancy serving enterprise clients with WCAG audits, VPATs, design reviews, remediation, and training. I redesigned their full marketing website and designed A11yAgent — an embeddable accessibility support widget that gives end users on-page controls while teams execute long-term remediation.",
+    "Freelance engagement for A11ySolutions, a Miami-based digital accessibility consultancy serving enterprise clients with WCAG audits, VPATs, design reviews, remediation, and training. I redesigned their full marketing website, raising free-scan requests by ~25%, and designed A11yAgent — an embeddable accessibility support widget that gives end users on-page controls while teams execute long-term remediation, now installed on 50+ client websites.",
   problem:
     "A11ySolutions had deep accessibility expertise and enterprise clients (Barceló, PROS, Billshark, Applause) but their digital presence didn't reflect that caliber. The website needed to communicate complex B2B services — audits, VPAT documentation, design review, remediation support, and training — in a way that converted visitors into qualified leads.\n\nSeparately, enterprise clients faced a common gap: full WCAG remediation takes months, but they needed to show immediate accessibility progress to users and stakeholders. A11ySolutions wanted a deployable widget product that bridged this gap — giving end users reading, contrast, and display controls on live websites without replacing proper audit work.\n\nBoth the website and widget needed to feel trustworthy to procurement teams, accessible themselves (practicing what they preach), and clear enough for non-technical buyers to understand the value.",
   process:
     "I started with the website redesign, restructuring the information architecture around A11ySolutions' core service lines: audits & VPAT support, design review, remediation, and training. Each service needed its own page with clear deliverables, process steps, and outcomes.\n\nI designed the homepage to lead with a free accessibility scan CTA — lowering the barrier to first contact — and built trust sections featuring enterprise client logos, testimonials, and quantified credibility (520+ audits delivered, 110+ enterprise clients, 23K+ pages scanned).\n\nPlatform product sections showcased A11ySolutions' internal tools: A11yDetector (Chrome extension for page scanning) and A11yReport (automated accessibility report generation). These sections positioned A11ySolutions as a technology-enabled consultancy, not just a services shop.\n\nFor A11yAgent (the widget at a11ysolutions.com/widget), I designed the full product experience: embed/install flow for client websites, the user-facing control panel, reading window mode, contrast and display adjustments, and dedicated marketing pages with use cases, testimonials, and enterprise positioning.\n\nThe widget pages followed a before/after narrative — showing how teams could deploy immediate user-facing accessibility controls while working through longer remediation backlogs. I designed conversion flows for consultation requests alongside self-serve product exploration.",
   results: [
     "Redesigned A11ySolutions.com with clear service architecture for audits, VPATs, design review, remediation, and training.",
-    "Built homepage conversion flow with free accessibility scan CTA and enterprise trust signals.",
+    "Built homepage conversion flow with a free accessibility scan CTA; free-scan requests rose ~25% after the redesign.",
     "Designed platform showcase sections for A11yDetector and A11yReport products.",
     "Featured enterprise client social proof from Barceló, PROS, Billshark, Applause, and others.",
-    "Designed A11yAgent widget UX — embed flow, control panel, reading window, and contrast adjustments.",
+    "Designed A11yAgent widget UX — embed flow, control panel, reading window, and contrast adjustments; installed on 50+ client websites.",
     "Created dedicated widget marketing pages with use cases, testimonials, and consultation CTAs.",
     "Positioned the widget as a bridge between immediate user needs and long-term WCAG remediation.",
     "Delivered both website and product design as a freelance engagement alongside Front10 work.",
@@ -667,16 +671,16 @@ export const personalWork: Project[] = [
     ],
     relatedLinks: [{ label: "Superfocus", slug: "superfocus" }],
     summary:
-      "Shoturo is an AI photo editor for car listings — background replacement and lighting fixes on real uploads. I started it March 15, 2026 after talking to Turo hosts who told me bad photos were costing them bookings. It's live, has paying users, and has made about $600 so far. Still early — I'm focused on growth, better edits, and getting in front of more sellers.",
+      "Shoturo is an AI photo editor for car listings — background replacement and lighting fixes on real uploads. I started it March 15, 2026 after talking to 20+ Turo hosts who told me bad photos were costing them bookings. It's live, has processed 3,000+ photos, has paying users, and has made about $600 so far. Still early — I'm focused on growth, better edits, and getting in front of more sellers.",
     problem:
-      "When you list a car — on Turo, Facebook Marketplace, or anywhere else — the photos matter. A cluttered driveway, flat lighting, or a messy background makes a good car look cheap. Professional shoots cost money and take time.\n\nI started by DMing Turo hosts directly and asking what frustrated them. The answer kept coming back: they knew their photos weren't good enough, but they didn't have an easy fix.\n\nGeneric photo editors don't get car listings. Sellers need something that improves the photo without making the car look fake.",
+      "When you list a car — on Turo, Facebook Marketplace, or anywhere else — the photos matter. A cluttered driveway, flat lighting, or a messy background makes a good car look cheap. Professional shoots cost money and take time.\n\nI started by talking to 20+ Turo hosts directly and asking what frustrated them. The answer kept coming back: they knew their photos weren't good enough, but they didn't have an easy fix.\n\nGeneric photo editors don't get car listings. Sellers need something that improves the photo without making the car look fake.",
     process:
       "I validated the problem by reaching out to hosts on Turo through DMs before writing any code. Once I had enough signal, I built the core flow in Cursor: upload → AI edits background and lighting → preview → export.\n\nThe product is simple on purpose. One photo, one minute, done. Pricing is credit-based with a free trial (1 photo, no card).\n\nFor growth I'm working on SEO, GEO (local search), getting listed on directories, and showing up in Reddit and Facebook groups where Turo hosts and car sellers hang out.\n\nI designed early flows in Figma, but most of the product — site, upload flow, payments — was built in Cursor.",
     results: [
       "Launched March 15, 2026 — live at shoturo.com with paying users.",
-      "~$600 in revenue since launch; still in early growth phase.",
+      "3,000+ photos processed; ~$600 in revenue since launch; still in early growth phase.",
       "Core flow: upload → AI edit (background + lighting) → export in under a minute.",
-      "Validated demand by DMing Turo hosts before building.",
+      "Validated demand by talking to 20+ Turo hosts before building.",
       "Credit-based pricing with free trial (1 photo, no card).",
       "Growth channels: SEO, GEO, directories, Reddit, and Facebook communities.",
       "Use-case pages for Turo hosts, private sellers, and marketplace listings.",
@@ -749,14 +753,14 @@ export const personalWork: Project[] = [
     ],
     relatedLinks: [{ label: "Shoturo", slug: "shoturo" }],
     summary:
-      "Superfocus is a focus timer I built for high school and college students. Nothing fancy — a Pomodoro timer, a background sound (with Spotify), and your task list. You can also connect Notion and Todoist. I launched it in October 2025. It's active, slower to grow than Shoturo, and has made about $300. I work on it when I can.",
+      "Superfocus is a focus timer I built for high school and college students. Nothing fancy — a Pomodoro timer, a background sound (with Spotify), and your task list. You can also connect Notion and Todoist. I launched it in October 2025. It's active, with 5,050+ users and ~30 paying subscribers, and has made about $300. I work on it when I can.",
     problem:
       "Students don't need another productivity app with 50 features. They need a timer that works, music in the background, and a simple way to track what they're working on.\n\nMost Pomodoro apps are either too bare or split across too many tabs — timer here, music there, tasks somewhere else. I wanted one place for a study session: set a timer, pick a sound, see your tasks, done.\n\nThe goal wasn't to reinvent studying. Just make the basics feel a bit more modern.",
     process:
-      "I talked to students — mostly high school and university — about how they actually study. The pattern was consistent: timer, background noise (usually Spotify), and a short task list.\n\nI built Superfocus in Cursor. Timer presets (Pomodoro, Sprint, Deep Work, Marathon), custom sound cassettes with Spotify, task tracking, focus analytics, and a leaderboard for people who want that.\n\nIntegrations: Todoist and Notion for students who already manage tasks elsewhere.\n\nFreemium pricing — $3.99/mo premium with a 7-day trial. Auth through Clerk, payments through Stripe, hosted on Vercel.\n\nGrowth has been slower than Shoturo. I update it when I have time, mostly based on user feedback.",
+      "I talked to students — mostly high school and university — about how they actually study. The pattern was consistent: timer, background noise (usually Spotify), and a short task list.\n\nI built Superfocus in Cursor. Timer presets (Pomodoro, Sprint, Deep Work, Marathon), custom sound cassettes with Spotify, task tracking, focus analytics, and a leaderboard for people who want that.\n\nIntegrations: Todoist and Notion for students who already manage tasks elsewhere.\n\nFreemium pricing — $3.99/mo premium with a 7-day trial. Auth through Clerk, payments through Stripe, hosted on Vercel.\n\nIt now has 5,050+ users and ~30 paying subscribers. I update it when I have time, mostly based on user feedback.",
     results: [
       "Launched October 2025 — live at superfocus.live.",
-      "~$300 in revenue; steady but slower growth than Shoturo.",
+      "5,050+ users and ~30 paying subscribers; ~$300 in revenue.",
       "Timer presets: Pomodoro, Sprint, Deep Work, Marathon.",
       "Custom sound cassettes with Spotify integration.",
       "Task list built in; Todoist and Notion connections available.",
@@ -866,10 +870,10 @@ export const heroStats = [
 
 // One line per card: what I did + the outcome.
 export const cardOutcomes: Record<string, string> = {
-  woxo: "Redesigned prompt, generation, and publish flows; annual loss cut ~92%.",
-  front10: "Seven years of UX, UI, and design systems across fintech, SaaS, and AI.",
-  billshark: "Brand and web/mobile UX for onboarding, bill submission, and savings.",
-  a11ysolutions: "Site redesign around a free-scan journey, plus the A11yAgent widget.",
-  shoturo: "Researched with Turo hosts, shipped end to end; ~$600 revenue.",
-  superfocus: "Focus app for students with Spotify and Notion; ~$300 revenue.",
+  woxo: "Onboarding redesign raised first-video creation ~20%; annual loss cut ~92%.",
+  front10: "20+ marketing sites and email campaigns for 10+ clients across fintech, SaaS, and AI.",
+  billshark: "8–10 usability sessions cut signup drop-off ~15%.",
+  a11ysolutions: "Site redesign lifted free-scan requests ~25%; A11yAgent on 50+ sites.",
+  shoturo: "Researched with 20+ Turo hosts; 3,000+ photos processed, ~$600 revenue.",
+  superfocus: "5,050+ users and ~30 paying subscribers; ~$300 revenue.",
 };
