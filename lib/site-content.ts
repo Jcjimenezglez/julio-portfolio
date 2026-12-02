@@ -68,17 +68,17 @@ export const profile = {
   firstName: "Julio",
   lastName: "Jimenez",
   fullName: "Julio Jimenez",
-  title: "Senior Product Designer | UI/UX · Design Systems · AI-Assisted Prototyping",
+  title: "UI Designer / Product Designer",
   headline:
-    "7+ years designing web and mobile products for fintech, SaaS, and AI — from research and flows to production UI.",
+    "I design web and mobile products for fintech, SaaS, and AI: user research and flows, Figma design systems, and production-ready UI. 7+ years.",
   pitch:
-    "I led WOXO, an AI video product, as Product Owner with a 15-person team — cutting annual loss from $404K to $34K and growing revenue from $76K to a $265K peak.",
+    "As Product Owner of WOXO, an AI video product, I led a team of up to 15 and owned UX and UI quality, cutting annual loss from $404K to $34K and growing revenue from $76K to a $265K peak.",
   location: "Miami, FL",
-  workPreference: "Miami, FL — open to on-site, hybrid or remote; willing to relocate",
+  workPreference: "Miami, FL: on-site, hybrid, or remote",
   email: "jcjimenezglez@gmail.com",
   phone: "+1 (786) 973-1476",
   workAuthorization: "US Permanent Resident (Green Card)",
-  languages: "Spanish (native) · English (professional)",
+  languages: "Spanish (native) · English (intermediate)",
   linkedIn: "https://www.linkedin.com/in/julio-jimenez-9a114a12b/",
   github: "https://github.com/Jcjimenezglez",
   cursorProfile: "https://cursor.com/@jcjimenezglez",
@@ -88,10 +88,10 @@ export const profile = {
 
 export const summary = {
   short:
-    "Product Designer based in Miami. Seven years at Front10 (Mar 2019 – Feb 2026) designing UX and UI for fintech, SaaS, and AI products — including three years as Product Owner of WOXO, leading a 15-person team. Today I design and build my own products, Shoturo and Superfocus.",
+    "UI / Product Designer based in Miami. Seven years at Front10 (Mar 2019 – Feb 2026) designing UX and UI for fintech, SaaS, and AI products, including three years as Product Owner of WOXO, leading a team of up to 15. Today I design my own products, Shoturo and Superfocus, and prototype them in code with AI tools.",
   long: [
-    "Product Designer with 7+ years at Front10 (Miami) designing web and mobile products for fintech, SaaS, and AI clients — user flows, design systems, and production UI. As Product Owner of WOXO, an AI video platform, I led a 15-person team of developers, designers, and marketers; we cut the annual loss from $404K to $34K and grew revenue from $76K to a $265K peak year.",
-    "I work from problem framing and user flows through high-fidelity UI in Figma, and I also build front-end in React and Next.js, so designs ship as real, accessible components.",
+    "UI / Product Designer with 7+ years at Front10 (Miami) designing web and mobile products for fintech, SaaS, and AI clients: user flows, design systems, and production UI. As Product Owner of WOXO, an AI video platform, I led a team of up to 15 (developers, designers, marketing); we cut the annual loss from $404K to $34K and grew revenue from $76K to a $265K peak year.",
+    "I work from problem framing and user research through flows and high-fidelity UI in Figma, then prototype in code with AI tools (Cursor, Claude Code) so designs ship as real, accessible components.",
   ],
 };
 
@@ -195,41 +195,29 @@ export const atsKeywords = [
 
 export const experience: Experience[] = [
   {
-    company: "Independent (Shoturo, Superfocus)",
-    role: "Founder & Product Designer",
+    company: "Front10 Group (WOXO, AI video product)",
+    role: "Product Owner",
     location: "Miami, FL",
-    startDate: "Oct 2025",
-    endDate: "Present",
-    highlights: [
-      "Shoturo (shoturo.com): AI photo editor for car listings. Validated demand by talking to Turo hosts before building; designed and shipped end to end. Live with paying users, ~$600 revenue since Mar 2026 launch.",
-      "Superfocus (superfocus.live): Pomodoro focus app for students with Spotify, Notion, and Todoist integrations; ~$300 revenue.",
-      "Own the full product cycle: user problem, flows, UI, front-end build (Next.js, TypeScript), pricing, and launch.",
-    ],
-  },
-  {
-    company: "Front10",
-    role: "Product Designer; Product Owner, WOXO (Mar 2023 - Feb 2026)",
-    location: "Miami, FL",
-    startDate: "Mar 2019",
+    startDate: "Mar 2023",
     endDate: "Feb 2026",
     highlights: [
-      "WOXO (AI prompt-to-YouTube-Short platform): as Product Owner, led a 15-person team of developers, designers, and marketing, owning product strategy, UX, and UI quality.",
-      "Cut WOXO's annual loss from $404K (2023) to $34K (2025), a ~92% reduction, and grew revenue from $76K (2023) to a $265K peak (2024).",
-      "Scaled WOXO to 1,500 creators at peak and 325,000+ videos generated, with ~15–25% retention and ~2% conversion.",
-      "Designed and shipped the creator dashboard, credit-based pricing, caption animations, Adobe Firefly integration, and direct YouTube publishing; introduced Scrum and ran weekly planning.",
-      "Billshark (fintech client): created brand identity, custom typography, and icons; designed web and mobile UX for onboarding, bill submission, savings estimates, and subscription management with Billshark's Product Manager.",
-      "Designed design systems, reusable UI components, marketing websites, and email campaigns for fintech, SaaS, and AI clients in agile teams.",
+      "Led WOXO's turnaround as Product Owner of a team of up to 15 (developers, designers, marketing): cut annual loss from $404K (2023) to $34K (2025), a ~92% reduction, and grew revenue from $76K to a $265K peak (2024).",
+      "Redesigned the prompt, generation-preview, and publish screens and designed the creator dashboard, credit-based pricing, caption animations, Adobe Firefly integration, and direct YouTube publishing; scaled to 1,500 creators at peak and 325,000+ videos generated.",
+      "A/B tested pricing and onboarding journeys to reach ~2% conversion and 15–25% retention.",
+      "Built and maintained the WOXO design system and component library in Figma (Auto Layout, variables, variants) with documentation, giving design and engineering shared components for consistent handoff; ran design QA on shipped UI.",
+      "Introduced Scrum and weekly planning, and kept shipping features while rightsizing the team from 15 to 3.",
     ],
   },
   {
-    company: "A11ySolutions",
-    role: "Product Designer (Freelance)",
+    company: "Front10 Group (client work for Front10 clients)",
+    role: "Product Designer",
     location: "Miami, FL",
-    startDate: "2021",
-    endDate: "2022",
+    startDate: "Mar 2019",
+    endDate: "Feb 2023",
     highlights: [
-      "Redesigned the marketing website around a clear service architecture (audits, VPATs, design review, remediation, training) and a free-scan conversion CTA.",
-      "Designed A11yAgent, an embeddable accessibility widget that gives end users on-page controls.",
+      "Billshark (fintech): created brand identity, custom typography, and icons and designed web and mobile UX for onboarding, bill submission, savings estimates, and subscription management with Billshark's Product Manager; usability testing drove iterations on signup and bill submission.",
+      "A11ySolutions (accessibility): redesigned the marketing website around a clear service architecture and a free-scan conversion journey, and designed A11yAgent, an embeddable accessibility widget with on-page controls for end users.",
+      "Designed design systems, reusable UI components, marketing websites, and email campaigns for fintech, SaaS, and AI clients in agile, cross-functional teams.",
     ],
   },
   {
@@ -239,7 +227,19 @@ export const experience: Experience[] = [
     startDate: "Dec 2017",
     endDate: "Feb 2019",
     highlights: [
-      "Produced print and graphic design work, including layouts and production-ready files for print.",
+      "Produced print and graphic design layouts and production-ready files.",
+    ],
+  },
+  {
+    company: "Independent (Shoturo, Superfocus)",
+    role: "Founder, Product Designer",
+    location: "Miami, FL",
+    startDate: "Oct 2025",
+    endDate: "Present",
+    highlights: [
+      "Shoturo (shoturo.com): validated demand by talking to Turo hosts, then designed and shipped upload, AI edit, and export in under a minute with credit-based pricing and a free first photo; live with paying users and ~$600 revenue since launch.",
+      "Superfocus (superfocus.live): designed timer presets, ambient sound cassettes with Spotify, a task list with Todoist and Notion connections, and focus analytics; freemium ($3.99/mo) with ~$300 revenue.",
+      "Both built with AI-assisted Next.js and TypeScript.",
     ],
   },
 ];
@@ -808,11 +808,6 @@ export const education = [
     degree: "Bachelor's in Visual Communication Design",
     year: "2012 – 2017",
   },
-  {
-    institution: "Coursera",
-    degree: "Google UX Design Certificate, in progress",
-    year: "2021 – present",
-  },
 ];
 
 export const certifications: { name: string; issuer: string; year: string }[] =
@@ -833,12 +828,12 @@ export const socialLinks: SocialLink[] = [
 ];
 
 export const seo = {
-  title: "Julio Jimenez — UI / Product Designer · Miami, FL",
+  title: "Julio Jimenez — UI Designer / Product Designer · Miami, FL",
   description:
-    "UI / Product Designer in Miami, FL. 7+ years at Front10 designing fintech, SaaS, and AI products; Product Owner of WOXO. Case studies: WOXO, Billshark, A11ySolutions, Shoturo, Superfocus.",
-  ogTitle: "Julio Jimenez — UI / Product Designer · Miami, FL",
+    "UI / Product Designer in Miami, FL. 7+ years designing fintech, SaaS, and AI products at Front10; led WOXO (annual loss $404K to $34K, revenue $76K to $265K peak). Case studies: WOXO, Billshark, A11ySolutions, Shoturo, Superfocus.",
+  ogTitle: "Julio Jimenez — UI Designer / Product Designer · Miami, FL",
   ogDescription:
-    "Product Designer with 7+ years at Front10. Work experience: WOXO, Front10, Billshark. Projects: Shoturo, A11ySolutions, Superfocus.",
+    "UI / Product Designer with 7+ years designing fintech, SaaS, and AI products. Case studies with real outcomes: WOXO, Billshark, A11ySolutions, Shoturo, Superfocus.",
 };
 
 export function getSiteUrl() {
@@ -860,3 +855,21 @@ export function getPortfolioUrl() {
 export function getResumeUrl() {
   return `${getSiteUrl()}${profile.resumePath}`;
 }
+
+// Headline results shown under the hero. Every number is from the case studies above.
+export const heroStats = [
+  { value: "−92%", label: "WOXO annual loss, $404K to $34K (2023–2025)" },
+  { value: "$76K → $265K", label: "WOXO revenue, 2023 to 2024 peak" },
+  { value: "1,500 / 325K+", label: "creators at peak / videos generated" },
+  { value: "15", label: "people led at peak (developers, designers, marketing)" },
+];
+
+// One line per card: what I did + the outcome.
+export const cardOutcomes: Record<string, string> = {
+  woxo: "Redesigned prompt, generation, and publish flows; annual loss cut ~92%.",
+  front10: "Seven years of UX, UI, and design systems across fintech, SaaS, and AI.",
+  billshark: "Brand and web/mobile UX for onboarding, bill submission, and savings.",
+  a11ysolutions: "Site redesign around a free-scan journey, plus the A11yAgent widget.",
+  shoturo: "Researched with Turo hosts, shipped end to end; ~$600 revenue.",
+  superfocus: "Focus app for students with Spotify and Notion; ~$300 revenue.",
+};

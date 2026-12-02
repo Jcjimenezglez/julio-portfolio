@@ -1,4 +1,4 @@
-import { profile } from "@/lib/site-content";
+import { heroStats, profile } from "@/lib/site-content";
 
 export function Hero() {
   return (
@@ -21,6 +21,14 @@ export function Hero() {
             Email me
           </a>
         </div>
+        <dl className="mt-10 grid max-w-4xl grid-cols-2 gap-x-6 gap-y-6 border-t border-border pt-6 md:grid-cols-4">
+          {heroStats.map((stat) => (
+            <div key={stat.label}>
+              <dt className="text-2xl font-semibold tracking-tight text-foreground">{stat.value}</dt>
+              <dd className="mt-1 text-sm leading-snug text-muted">{stat.label}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
