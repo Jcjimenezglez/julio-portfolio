@@ -65,7 +65,7 @@ export function ResumeDocument() {
         </Text>
         <Text style={styles.contact}>
           Portfolio: <Link src={PORTFOLIO} style={styles.link}>julio-portfolio.com</Link> | LinkedIn:{" "}
-          <Link src={profile.linkedIn} style={styles.link}>linkedin.com/in/julio-jimenez-9a114a12b</Link>
+          <Link src={profile.linkedIn} style={styles.link}>linkedin.com/in/julio-jimenezglez</Link>
         </Text>
         <Text style={styles.contact}>
           {profile.workAuthorization} | {profile.workPreference}

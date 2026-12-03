@@ -79,7 +79,7 @@ export const profile = {
   phone: "+1 (786) 973-1476",
   workAuthorization: "US Permanent Resident (Green Card)",
   languages: "Spanish (native) · English (intermediate)",
-  linkedIn: "https://www.linkedin.com/in/julio-jimenez-9a114a12b/",
+  linkedIn: "https://www.linkedin.com/in/julio-jimenezglez/",
   github: "https://github.com/Jcjimenezglez",
   cursorProfile: "https://cursor.com/@jcjimenezglez",
   portfolioPath: "/",
@@ -821,7 +821,7 @@ export const certifications: { name: string; issuer: string; year: string }[] =
 export const socialLinks: SocialLink[] = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/julio-jimenez-9a114a12b/",
+    href: "https://www.linkedin.com/in/julio-jimenezglez/",
   },
   { label: "GitHub", href: "https://github.com/Jcjimenezglez" },
   { label: "Cursor", href: "https://cursor.com/@jcjimenezglez" },
