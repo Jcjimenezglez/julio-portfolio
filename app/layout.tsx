@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
+import { Schibsted_Grotesk } from "next/font/google";
 
 import { JsonLd } from "@/components/json-ld";
 import { getPortfolioUrl, getResumeUrl, profile, seo } from "@/lib/site-content";
 
 import "./globals.css";
+
+const body = Schibsted_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
+  display: "swap",
+});
 
 const portfolioUrl = getPortfolioUrl();
 
@@ -55,8 +63,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full bg-background font-sans text-foreground">
+    <html lang="en" className={body.variable}>
+      <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <JsonLd />
         {children}
       </body>

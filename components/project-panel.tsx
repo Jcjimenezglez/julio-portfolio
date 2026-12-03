@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import type { Project } from "@/lib/site-content";
@@ -10,8 +10,8 @@ import { caseStudies } from "@/lib/case-studies";
 function MetaField({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-muted">{label}</p>
-      <p className="mt-1 text-foreground">{value}</p>
+      <dt className="text-[0.9375rem] text-muted">{label}</dt>
+      <dd className="mt-1">{value}</dd>
     </div>
   );
 }
@@ -20,7 +20,7 @@ function TextBlock({ text }: { text: string }) {
   const paragraphs = text.split("\n\n").filter(Boolean);
 
   return (
-    <div className="mt-3 space-y-4 leading-relaxed text-foreground">
+    <div className="mt-3 max-w-[40rem] space-y-4 leading-relaxed">
       {paragraphs.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}
@@ -30,7 +30,7 @@ function TextBlock({ text }: { text: string }) {
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="text-[32px] font-extrabold leading-tight text-foreground">
+    <h3 className="text-[1.5rem] leading-tight">
       {children}
     </h3>
   );
@@ -44,9 +44,8 @@ function HighlightCard({
   text: string;
 }) {
   return (
-    <div className="flex gap-4 rounded-xl border border-border/80 bg-white/[0.03] p-4">
-      <ProjectLogo project={project} size={48} className="rounded-lg" />
-      <p className="leading-relaxed text-foreground">{text}</p>
+    <div className="border-l-2 border-accent pl-4">
+      <p className="leading-relaxed">{text}</p>
     </div>
   );
 }
@@ -57,7 +56,7 @@ function ProjectGallery({ images }: { images: NonNullable<Project["gallery"]> })
   return (
     <div className="mt-4 space-y-8">
       {images.map((image) => (
-        <figure key={image.src} className="overflow-hidden rounded-xl border border-neutral-200 bg-white">
+        <figure key={image.src} className="overflow-hidden rounded-md bg-white outline outline-1 -outline-offset-1 outline-black/10">
           <button
             type="button"
             onClick={() => setZoomed(image)}
@@ -72,7 +71,7 @@ function ProjectGallery({ images }: { images: NonNullable<Project["gallery"]> })
               className="mx-auto h-auto w-full max-w-full object-contain [image-rendering:auto]"
             />
           </button>
-          <figcaption className="border-t border-neutral-200 bg-white px-4 py-3 text-sm leading-relaxed text-neutral-700">
+          <figcaption className="border-t border-border bg-background px-4 py-3 text-[0.9375rem] leading-relaxed text-muted">
             {image.caption}
           </figcaption>
         </figure>
@@ -83,16 +82,16 @@ function ProjectGallery({ images }: { images: NonNullable<Project["gallery"]> })
           role="dialog"
           aria-modal="true"
           aria-label={zoomed.caption}
-          className="fixed inset-0 z-[60] flex cursor-zoom-out flex-col items-center justify-center bg-neutral-100 p-4 sm:p-8"
+          className="fixed inset-0 z-[60] flex cursor-zoom-out flex-col items-center justify-center bg-background p-4 sm:p-8"
           onClick={() => setZoomed(null)}
         >
           <img
             src={zoomed.src}
             alt={zoomed.caption}
-            className="max-h-[88vh] max-w-[96vw] rounded-lg object-contain shadow-xl"
+            className="max-h-[88vh] max-w-[96vw] rounded-md object-contain outline outline-1 -outline-offset-1 outline-black/10"
           />
-          <p className="mt-3 max-w-3xl text-center text-sm text-neutral-700">
-            {zoomed.caption} · click anywhere to close
+          <p className="mt-3 max-w-3xl text-center text-[0.9375rem] text-muted">
+            {zoomed.caption}. Click anywhere to close.
           </p>
         </div>,
             document.body,
@@ -108,10 +107,10 @@ function ProjectFinancials({
   rows: NonNullable<Project["financials"]>;
 }) {
   return (
-    <div className="mt-4 overflow-x-auto rounded-xl border border-border/80">
+    <div tabIndex={0} role="region" aria-label="Yearly financials" className="mt-4 overflow-x-auto border-y border-border">
       <table className="w-full min-w-[28rem] table-fixed text-left text-sm">
         <thead>
-          <tr className="border-b border-border/80 bg-white/[0.04]">
+          <tr className="border-b border-border">
             <th className="w-[7.5rem] px-3 py-3 font-medium text-muted">
               Year
             </th>
@@ -124,7 +123,7 @@ function ProjectFinancials({
           {rows.map((row) => (
             <tr
               key={row.year}
-              className="border-b border-border/50 last:border-b-0"
+              className="border-b border-border last:border-b-0"
             >
               <td className="w-[7.5rem] align-top px-3 py-3 text-foreground">
                 {row.year}
@@ -157,7 +156,7 @@ function ProjectEmbeds({ embeds }: { embeds: NonNullable<Project["embeds"]> }) {
       {embeds.map((embed) => (
         <figure
           key={embed.embedUrl}
-          className="overflow-hidden rounded-xl border border-border/80"
+          className="overflow-hidden rounded-md outline outline-1 -outline-offset-1 outline-black/10"
         >
           <div
             className={
@@ -204,27 +203,37 @@ export function ProjectPanel({
   onNavigate: (slug: string) => void;
 }) {
   const caseStudy = caseStudies[project.slug];
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  // Move focus into the dialog, and hand it back to whatever opened it on close.
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    dialogRef.current?.focus({ preventScroll: true });
+    return () => opener?.focus?.({ preventScroll: true });
+  }, []);
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4 sm:p-6 sm:pt-[5vh]">
       <button
         type="button"
         aria-label="Close project details"
-        className="fixed inset-0 bg-neutral-900/40"
+        className="fixed inset-0 bg-foreground/40"
         onClick={onClose}
       />
 
-      <article
+      <div
+        ref={dialogRef}
+        tabIndex={0}
         role="dialog"
         aria-modal="true"
         aria-label={`${project.title} project details`}
-        className="modal-in relative w-full max-w-[min(1100px,92vw)] max-h-[90vh] overflow-y-auto rounded-2xl bg-[#1c1c1c] shadow-2xl"
+        className="modal-in outline-none relative w-full max-w-[min(1100px,92vw)] max-h-[90vh] overflow-y-auto rounded-md bg-background shadow-[0_24px_64px_-16px_rgba(22,24,27,0.35)]"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-4 top-4 rounded-full p-2 text-muted transition-colors hover:bg-white/[0.06] hover:text-foreground"
+          className="absolute right-4 top-4 rounded-sm p-3 text-muted transition-colors hover:text-foreground"
         >
           <svg
             aria-hidden="true"
@@ -240,28 +249,28 @@ export function ProjectPanel({
           </svg>
         </button>
 
-        <header className="px-8 pb-6 pt-10 text-center">
-          <ProjectLogo project={project} size={72} className="mx-auto rounded-xl" />
+        <header className="px-6 pb-6 pt-12 sm:px-10">
+          <ProjectLogo project={project} size={48} />
           <h2 className="mt-5">{project.title}</h2>
           {project.url ? (
             <a
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-block text-muted underline-offset-4 hover:text-foreground hover:underline"
+              className="link mt-2 inline-block"
             >
               View live
             </a>
           ) : null}
           {project.links && project.links.length > 0 ? (
-            <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
               {project.links.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-muted underline-offset-4 hover:text-foreground hover:underline"
+                  className="link"
                 >
                   {link.label}
                 </a>
@@ -270,8 +279,8 @@ export function ProjectPanel({
           ) : null}
         </header>
 
-        <div className="space-y-6 px-8 pb-10">
-          <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+        <div className="space-y-10 px-6 pb-12 sm:px-10">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-4">
             {project.location ? (
               <MetaField label="Location" value={project.location} />
             ) : null}
@@ -279,11 +288,11 @@ export function ProjectPanel({
             <MetaField label="Category" value={project.category} />
             <MetaField label="Role" value={project.role} />
             <MetaField label="Project" value={project.client} />
-          </div>
+          </dl>
 
           <hr className="border-border" />
 
-          <blockquote className="border-l-2 border-foreground pl-4 leading-relaxed text-foreground">
+          <blockquote className="border-l-2 border-accent pl-4 text-[1.25rem] leading-snug">
             {project.summary}
           </blockquote>
 
@@ -294,7 +303,7 @@ export function ProjectPanel({
                   key={link.slug}
                   type="button"
                   onClick={() => onNavigate(link.slug)}
-                  className="block text-left text-muted underline-offset-4 hover:text-foreground hover:underline"
+                  className="block text-left link"
                 >
                   {link.label}
                 </button>
@@ -310,22 +319,22 @@ export function ProjectPanel({
                 <SectionTitle>Overview</SectionTitle>
                 <dl className="mt-4 space-y-3">
                   <div>
-                    <dt className="text-muted">Role</dt>
-                    <dd className="mt-1 text-foreground">{project.role}</dd>
+                    <dt className="text-[0.9375rem] text-muted">Role</dt>
+                    <dd className="mt-1">{project.role}</dd>
                   </div>
                   {caseStudy.team ? (
                     <div>
-                      <dt className="text-muted">Team</dt>
-                      <dd className="mt-1 text-foreground">{caseStudy.team}</dd>
+                      <dt className="text-[0.9375rem] text-muted">Team</dt>
+                      <dd className="mt-1">{caseStudy.team}</dd>
                     </div>
                   ) : null}
                   <div>
-                    <dt className="text-muted">Timeline</dt>
-                    <dd className="mt-1 text-foreground">{caseStudy.timeline}</dd>
+                    <dt className="text-[0.9375rem] text-muted">Timeline</dt>
+                    <dd className="mt-1">{caseStudy.timeline}</dd>
                   </div>
                   <div>
-                    <dt className="text-muted">Tools</dt>
-                    <dd className="mt-1 text-foreground">{project.tools.join(", ")}</dd>
+                    <dt className="text-[0.9375rem] text-muted">Tools</dt>
+                    <dd className="mt-1">{project.tools.join(", ")}</dd>
                   </div>
                 </dl>
               </section>
@@ -337,13 +346,13 @@ export function ProjectPanel({
 
               <section>
                 <SectionTitle>Process</SectionTitle>
-                <ol className="mt-4 space-y-4">
+                <ol className="mt-4 max-w-[40rem] space-y-4">
                   {caseStudy.process.map((step, index) => (
-                    <li key={step.label} className="rounded-xl border border-border/80 bg-white/[0.03] p-4">
-                      <p className="font-semibold text-foreground">
+                    <li key={step.label} className="border-t border-border pt-4 first:border-t-0 first:pt-0">
+                      <p className="font-semibold">
                         {index + 1}. {step.label}
                       </p>
-                      <p className="mt-1.5 leading-relaxed text-muted">{step.text}</p>
+                      <p className="mt-1.5 leading-relaxed">{step.text}</p>
                     </li>
                   ))}
                 </ol>
@@ -400,7 +409,7 @@ export function ProjectPanel({
 
           {project.financials && project.financials.length > 0 ? (
             <section>
-              <p className="text-[32px] font-extrabold leading-tight text-foreground">
+              <p className="text-[1.5rem] font-semibold leading-tight">
                 Financials
               </p>
               <ProjectFinancials rows={project.financials} />
@@ -409,7 +418,7 @@ export function ProjectPanel({
 
           {project.embeds && project.embeds.length > 0 ? (
             <section>
-              <p className="text-[32px] font-extrabold leading-tight text-foreground">
+              <p className="text-[1.5rem] font-semibold leading-tight">
                 Video
               </p>
               <ProjectEmbeds embeds={project.embeds} />
@@ -419,14 +428,14 @@ export function ProjectPanel({
           {!caseStudy ? (
             <>
           <section>
-            <p className="text-[32px] font-extrabold leading-tight text-foreground">
+            <p className="text-[1.5rem] font-semibold leading-tight">
               Tools
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {project.tools.map((tool) => (
                 <span
                   key={tool}
-                  className="rounded-full border border-border px-3 py-1 text-muted"
+                  className="rounded-sm bg-tint px-3 py-1 text-[0.9375rem]"
                 >
                   {tool}
                 </span>
@@ -439,14 +448,14 @@ export function ProjectPanel({
 
           {project.keywords.length > 0 ? (
             <section>
-              <p className="text-[32px] font-extrabold leading-tight text-foreground">
+              <p className="text-[1.5rem] font-semibold leading-tight">
                 Keywords
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {project.keywords.map((keyword) => (
                   <span
                     key={keyword}
-                    className="rounded-full bg-white/[0.04] px-3 py-1 text-muted"
+                    className="rounded-sm bg-tint px-3 py-1 text-[0.9375rem]"
                   >
                     {keyword}
                   </span>
@@ -455,7 +464,7 @@ export function ProjectPanel({
             </section>
           ) : null}
         </div>
-      </article>
+      </div>
     </div>
   );
 }

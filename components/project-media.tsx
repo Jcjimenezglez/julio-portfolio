@@ -21,33 +21,41 @@ export function ProjectLogo({
   );
 }
 
-export function ProjectCover({
+/** A real screenshot when the project has one, otherwise its logo on a plain tile. */
+export function ProjectThumb({
   project,
-  className = "",
+  sizes,
+  eager = false,
 }: {
   project: Project;
-  className?: string;
+  sizes?: string;
+  eager?: boolean;
 }) {
-  const hasCover = Boolean(project.coverImage);
-
+  if (project.coverImage) {
+    return (
+      <img
+        src={project.coverImage}
+        alt=""
+        width={1024}
+        height={640}
+        sizes={sizes}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        className="thumb-img h-full w-full object-cover object-top"
+      />
+    );
+  }
   return (
-    <div
-      className={`relative overflow-hidden bg-[#F7F6F2] ${className}`}
-    >
-      <div className="absolute inset-0 flex items-center justify-center p-6">
-        <img
-          src={hasCover ? project.coverImage! : project.logo}
-          alt=""
-          width={hasCover ? 640 : 128}
-          height={hasCover ? 400 : 128}
-          className={
-            hasCover
-              ? "max-h-full w-auto max-w-full rounded-lg object-contain shadow-[0_12px_40px_rgba(0,0,0,0.12)]"
-              : "max-h-20 w-auto max-w-[65%] object-contain"
-          }
-          aria-hidden
-        />
-      </div>
-    </div>
+    <span className="flex h-full w-full items-center justify-center bg-tint">
+      <img
+        src={project.logo}
+        alt=""
+        width={96}
+        height={96}
+        loading="lazy"
+        decoding="async"
+        className="thumb-img h-14 w-14 object-contain"
+      />
+    </span>
   );
 }

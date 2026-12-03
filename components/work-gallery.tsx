@@ -1,38 +1,75 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 
 import type { Project } from "@/lib/site-content";
 import { allCaseStudies, cardOutcomes, workSections } from "@/lib/site-content";
-import { ProjectCover, ProjectLogo } from "@/components/project-media";
+import { ProjectThumb } from "@/components/project-media";
 import { ProjectPanel } from "@/components/project-panel";
 
-function ProjectCard({
-  project,
-  onSelect,
-}: {
-  project: Project;
-  onSelect: (project: Project) => void;
-}) {
+type SelectHandler = (project: Project) => void;
+
+function open(event: MouseEvent<HTMLAnchorElement>, project: Project, onSelect: SelectHandler) {
+  // Let new-tab and modified clicks go to the real /work/<slug> page.
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  event.preventDefault();
+  onSelect(project);
+}
+
+function Feature({ project, onSelect }: { project: Project; onSelect: SelectHandler }) {
   return (
-    <button
-      type="button"
-      onClick={() => onSelect(project)}
-      className="group w-full overflow-hidden rounded-2xl border border-white/[0.1] bg-[#2a2a2a] text-left shadow-[0_1px_0_rgba(255,255,255,0.04)_inset] transition-transform hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+    <a
+      href={`/work/${project.slug}`}
+      onClick={(event) => open(event, project, onSelect)}
+      className="row grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-12 lg:gap-10"
     >
-      <ProjectCover project={project} className="aspect-[4/3]" />
-      <div className="border-t border-white/[0.08] bg-[#292929] px-4 py-3">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-[6px] bg-white/[0.08]">
-            <ProjectLogo project={project} size={18} />
-          </span>
-          <span className="font-medium text-foreground">{project.title}</span>
+      <div className="lg:col-span-7">
+        <div className="aspect-[16/9] overflow-hidden rounded-md outline outline-1 -outline-offset-1 outline-black/10">
+          <ProjectThumb project={project} sizes="(min-width: 1024px) 640px, 100vw" eager />
         </div>
+      </div>
+      <div className="lg:col-span-5">
+        <h3 className="row-title underline decoration-border decoration-1 underline-offset-[0.25em] transition-colors">
+          {project.title}
+        </h3>
+        <p className="mt-1 text-muted">
+          {project.role}, {project.year}
+        </p>
+        <p className="mt-5">
+          I led a team of up to 15 and owned UX and UI quality. The onboarding redesign raised
+          first-video creation by about 20%. At its peak WOXO had 1,500 creators and 325K+ videos
+          generated.
+        </p>
+        <p className="mt-5 text-accent">Read the case study</p>
+      </div>
+    </a>
+  );
+}
+
+function Row({ project, onSelect }: { project: Project; onSelect: SelectHandler }) {
+  return (
+    <a
+      href={`/work/${project.slug}`}
+      onClick={(event) => open(event, project, onSelect)}
+      className="row grid grid-cols-[minmax(0,1fr)] items-center gap-x-8 gap-y-4 py-8 sm:grid-cols-[13rem_minmax(0,1fr)] md:grid-cols-[16rem_minmax(0,1fr)_13rem]"
+    >
+      <div className="aspect-[16/10] overflow-hidden rounded-md outline outline-1 -outline-offset-1 outline-black/10">
+        <ProjectThumb project={project} sizes="256px" />
+      </div>
+      <div>
+        <h3 className="row-title underline decoration-border decoration-1 underline-offset-[0.25em] transition-colors">
+          {project.title}
+        </h3>
         {cardOutcomes[project.slug] ? (
-          <p className="mt-2 text-sm leading-snug text-muted">{cardOutcomes[project.slug]}</p>
+          <p className="mt-2 max-w-[34rem]">{cardOutcomes[project.slug]}</p>
         ) : null}
       </div>
-    </button>
+      <p className="text-[0.9375rem] text-muted sm:col-start-2 md:col-start-auto">
+        {project.role}
+        <br />
+        {project.year}
+      </p>
+    </a>
   );
 }
 
@@ -75,29 +112,31 @@ export function WorkGallery({ initialSlug }: { initialSlug?: string }) {
   }, [selected]);
 
   return (
-    <section id="work" className="px-6 pb-24 pt-12 md:pt-16">
-      <div className="mx-auto max-w-6xl">
-        <div className="space-y-14">
-          {workSections.map((section) => (
+    <section id="work" className="container scroll-mt-8 pb-24 md:pb-32">
+      <div className="space-y-24 md:space-y-32">
+        {workSections.map((section, index) => {
+          const [first, ...rest] = section.projects;
+          const featured = index === 0 ? first : null;
+          const list = featured ? rest : section.projects;
+          return (
             <div key={section.id}>
-              <div className="mb-6 max-w-2xl">
-                <h2 className="text-2xl font-semibold text-foreground">
-                  {section.title}
-                </h2>
-                <p className="mt-1 text-muted">{section.description}</p>
-              </div>
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {section.projects.map((project) => (
-                  <ProjectCard
-                    key={project.slug}
-                    project={project}
-                    onSelect={setSelected}
-                  />
+              <h2>{section.title}</h2>
+              <p className="mt-3 max-w-[34rem] text-muted">{section.description}</p>
+              {featured ? (
+                <div className="mt-12">
+                  <Feature project={featured} onSelect={setSelected} />
+                </div>
+              ) : null}
+              <div
+                className={`divide-y divide-border border-y border-border ${featured ? "mt-14" : "mt-10"}`}
+              >
+                {list.map((project) => (
+                  <Row key={project.slug} project={project} onSelect={setSelected} />
                 ))}
               </div>
             </div>
-          ))}
-        </div>
+          );
+        })}
       </div>
 
       {selected ? (

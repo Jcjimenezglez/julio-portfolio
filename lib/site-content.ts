@@ -774,7 +774,7 @@ export const personalWork: Project[] = [
 export const workSections: WorkSection[] = [
   {
     id: "professional",
-    title: "Work Experience",
+    title: "Work experience",
     description: "Product design and ownership at Front10, WOXO, and Billshark.",
     projects: professionalWork,
   },
@@ -782,7 +782,7 @@ export const workSections: WorkSection[] = [
     id: "personal",
     title: "Projects",
     description:
-      "Freelance and personal products designed and built in TypeScript and React.",
+      "Freelance and personal products. I design them in Figma and build them in TypeScript and React with AI tools.",
     projects: [personalWork[0], a11ySolutionsWork, personalWork[1]],
   },
 ];
@@ -832,10 +832,10 @@ export const socialLinks: SocialLink[] = [
 ];
 
 export const seo = {
-  title: "Julio Jimenez — UI Designer / Product Designer · Miami, FL",
+  title: "Julio Jimenez, UI Designer / Product Designer in Miami, FL",
   description:
     "UI / Product Designer in Miami, FL. 7+ years designing fintech, SaaS, and AI products at Front10; led WOXO (annual loss $404K to $34K, revenue $76K to $265K peak). Case studies: WOXO, Billshark, A11ySolutions, Shoturo, Superfocus.",
-  ogTitle: "Julio Jimenez — UI Designer / Product Designer · Miami, FL",
+  ogTitle: "Julio Jimenez, UI Designer / Product Designer in Miami, FL",
   ogDescription:
     "UI / Product Designer with 7+ years designing fintech, SaaS, and AI products. Case studies with real outcomes: WOXO, Billshark, A11ySolutions, Shoturo, Superfocus.",
 };

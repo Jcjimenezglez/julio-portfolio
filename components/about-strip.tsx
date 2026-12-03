@@ -1,41 +1,54 @@
 import { profile, socialLinks, summary, testimonials } from "@/lib/site-content";
 
 export function AboutStrip() {
+  const quote = testimonials[0];
   return (
-    <section id="about" className="border-t border-border px-6 py-16">
-      <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1fr_2fr]">
-        <div>
-          <p className="uppercase tracking-[0.2em] text-muted">About</p>
-          <h2 className="mt-3">{profile.fullName}</h2>
-          <p className="mt-1.5">{profile.title}</p>
-          <p className="mt-1 text-muted">{profile.headline}</p>
+    <section id="about" className="scroll-mt-8 border-t border-border">
+      <div className="container grid grid-cols-[minmax(0,1fr)] gap-12 py-20 md:py-28 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-6">
+          <h2>About</h2>
+          <p className="mt-6 max-w-[34rem] text-[1.25rem] leading-snug">{summary.short}</p>
+          <p className="mt-5 max-w-[34rem] text-muted">{summary.long[1]}</p>
         </div>
-        <div className="space-y-4 leading-relaxed text-muted">
-          <p>{summary.short}</p>
-          <p>{summary.long[1]}</p>
-          {testimonials[0] ? (
-            <blockquote className="border-l-2 border-foreground/30 pl-4 text-foreground">
-              <p className="italic">&ldquo;{testimonials[0].quote}&rdquo;</p>
-              <footer className="mt-2 not-italic text-muted">
-                — {testimonials[0].name}, {testimonials[0].role}
+        <div className="lg:col-span-5 lg:col-start-8">
+          {quote ? (
+            <blockquote>
+              <p>&ldquo;{quote.quote}&rdquo;</p>
+              <footer className="mt-4 text-[0.9375rem] text-muted">
+                {quote.name}, {quote.role} ({quote.relationship}, {quote.date})
               </footer>
             </blockquote>
           ) : null}
-          <div className="flex flex-wrap gap-4 pt-2">
+          <ul className="mt-12 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
             {socialLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-foreground underline-offset-4 hover:underline"
-              >
-                {link.label}
-              </a>
+              <li key={link.label}>
+                <a href={link.href} target="_blank" rel="noopener noreferrer" className="link">
+                  {link.label}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </section>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-border">
+      <div className="container flex flex-wrap items-baseline justify-between gap-x-8 gap-y-4 py-12">
+        <p className="max-w-[28rem] text-[1.25rem] leading-snug">
+          Want to work together? Write to{" "}
+          <a href={`mailto:${profile.email}`} className="link">
+            {profile.email}
+          </a>
+          .
+        </p>
+        <a href={profile.resumePath} download className="btn">
+          Download resume
+        </a>
+      </div>
+    </footer>
   );
 }

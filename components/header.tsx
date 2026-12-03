@@ -1,18 +1,22 @@
-import { HeaderActions } from "@/components/header-actions";
 import { profile } from "@/lib/site-content";
 
 export function Header() {
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
-        <a
-          href="#work"
-          className="font-brand text-[1.35rem] tracking-tight text-foreground"
-        >
-          {profile.firstName}
+    <header className="container flex items-center justify-between pt-6">
+      <a href="#top" className="font-semibold tracking-tight">
+        {profile.fullName}
+      </a>
+      <nav aria-label="Main" className="flex items-center gap-6 text-[0.9375rem]">
+        <a href="#work" className="link">
+          Work
         </a>
-        <HeaderActions />
-      </div>
+        <a href="#about" className="link">
+          About
+        </a>
+        <a href={profile.resumePath} download className="link">
+          Resume
+        </a>
+      </nav>
     </header>
   );
 }
