@@ -68,7 +68,7 @@ export const profile = {
   firstName: "Julio",
   lastName: "Jimenez",
   fullName: "Julio Jimenez",
-  title: "UI Designer / Product Designer",
+  title: "Product Designer / Design Engineer",
   headline:
     "I design web and mobile products for fintech, SaaS, and AI: user research and flows, Figma design systems, and production-ready UI. 7+ years.",
   pitch:
@@ -88,9 +88,9 @@ export const profile = {
 
 export const summary = {
   short:
-    "UI / Product Designer based in Miami. Seven years at Front10 (Mar 2019 – Feb 2026) designing UX and UI for fintech, SaaS, and AI products, including three years as Product Owner of WOXO, leading a team of up to 15. Today I design my own products, Shoturo and Superfocus, and prototype them in code with AI tools.",
+    "Product Designer / Design Engineer based in Miami. Seven years at Front10 (Mar 2019 – Feb 2026) designing UX and UI for fintech, SaaS, and AI products, including three years as Product Owner of WOXO, leading a team of up to 15. Today I design my own products, Shoturo and Superfocus, and prototype them in code with AI tools.",
   long: [
-    "UI / Product Designer with 7+ years at Front10 (Miami) designing web and mobile products for fintech, SaaS, and AI clients: user flows, design systems, and production UI. As Product Owner of WOXO, an AI video platform, I led a team of up to 15 (developers, designers, marketing); we cut the annual loss from $404K to $34K and grew revenue from $76K to a $265K peak year.",
+    "Product Designer / Design Engineer with 7+ years at Front10 (Miami) designing web and mobile products for fintech, SaaS, and AI clients: user flows, design systems, and production UI. As Product Owner of WOXO, an AI video platform, I led a team of up to 15 (developers, designers, marketing); we cut the annual loss from $404K to $34K and grew revenue from $76K to a $265K peak year.",
     "I work from problem framing and user research through flows and high-fidelity UI in Figma, then prototype in code with AI tools (Cursor, Claude Code) so designs ship as real, accessible components.",
   ],
 };
@@ -182,7 +182,8 @@ export const atsKeywords = [
   "Product Designer",
   "UX Designer",
   "UI Designer",
-  "UI / Product Designer",
+  "Design Engineer",
+  "Product Designer / Design Engineer",
   "Generative AI",
   "AI-Native Product Design",
   "SaaS",
@@ -578,7 +579,7 @@ export const personalWork: Project[] = [
     year: "Mar 2026 – Present",
     sortYear: 2026,
     workType: "personal",
-    role: "Founder — UI / Product Designer",
+    role: "Founder — Product Designer / Design Engineer",
     client: "Personal Project",
     location: "Miami, FL",
     url: "https://shoturo.com/",
@@ -693,7 +694,7 @@ export const personalWork: Project[] = [
     year: "Oct 2025 – Present",
     sortYear: 2025,
     workType: "personal",
-    role: "Founder — UI / Product Designer",
+    role: "Founder — Product Designer / Design Engineer",
     client: "Personal Project",
     location: "Miami, FL",
     url: "https://www.superfocus.live/",
@@ -832,12 +833,12 @@ export const socialLinks: SocialLink[] = [
 ];
 
 export const seo = {
-  title: "Julio Jimenez, UI Designer / Product Designer in Miami, FL",
+  title: "Julio Jimenez, Product Designer / Design Engineer in Miami, FL",
   description:
-    "UI / Product Designer in Miami, FL. 7+ years designing fintech, SaaS, and AI products at Front10; led WOXO (annual loss $404K to $34K, revenue $76K to $265K peak). Case studies: WOXO, Billshark, A11ySolutions, Shoturo, Superfocus.",
-  ogTitle: "Julio Jimenez, UI Designer / Product Designer in Miami, FL",
+    "Product Designer / Design Engineer in Miami, FL. 7+ years designing fintech, SaaS, and AI products at Front10; led WOXO (annual loss $404K to $34K, revenue $76K to $265K peak). Case studies: WOXO, Billshark, A11ySolutions, Shoturo, Superfocus.",
+  ogTitle: "Julio Jimenez, Product Designer / Design Engineer in Miami, FL",
   ogDescription:
-    "UI / Product Designer with 7+ years designing fintech, SaaS, and AI products. Case studies with real outcomes: WOXO, Billshark, A11ySolutions, Shoturo, Superfocus.",
+    "Product Designer / Design Engineer with 7+ years designing fintech, SaaS, and AI products. Case studies with real outcomes: WOXO, Billshark, A11ySolutions, Shoturo, Superfocus.",
 };
 
 export function getSiteUrl() {

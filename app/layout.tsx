@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     "Product Designer",
     "UX Designer",
     "UI Designer",
+    "Design Engineer",
     "UX/UI Design",
     "TypeScript",
     "React",
